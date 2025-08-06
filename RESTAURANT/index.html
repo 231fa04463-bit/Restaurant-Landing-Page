@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guntur SeaFood Delight</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-label="Guntur SeaFood Delight Logo">Guntur SeaFood</div>
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reservation">Reservation</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="hero" class="hero" role="banner">
+  <h1>Welcome to Guntur SeaFood Delight</h1>
+  <p>Experience the freshest seafood and ocean flavors, served fresh every day in Guntur.</p>
+  <button onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})" aria-label="Make a reservation">Reserve a Table</button>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About Us</h2>
+  <p>At Guntur SeaFood Delight, we bring you the finest selection of fresh seafood with an ocean-inspired atmosphere. Our chefs craft dishes with locally sourced ingredients, delivering flavor that transports you to the coast.</p>
+</section>
+
+<section id="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">Our Menu</h2>
+  <div class="menu-filters" role="group" aria-label="Filter menu categories">
+    <button class="active" data-filter="all" aria-pressed="true">All</button>
+    <button data-filter="seafood" aria-pressed="false">Seafood</button>
+    <button data-filter="drinks" aria-pressed="false">Drinks</button>
+    <button data-filter="desserts" aria-pressed="false">Desserts</button>
+  </div>
+  <div class="menu-items" id="menu-items">
+    <!-- Menu items injected by JS -->
+  </div>
+</section>
+
+<section id="gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">Gallery</h2>
+  <div class="gallery-grid" id="gallery-grid">
+    <!-- Gallery images injected by JS -->
+  </div>
+</section>
+
+<section id="reservation" aria-labelledby="reservation-title">
+  <h2 id="reservation-title">Reservation</h2>
+  <form id="reservation-form" aria-live="polite" aria-describedby="confirmation-message">
+    <label for="name">Full Name</label>
+    <input id="name" name="name" type="text" required aria-required="true" placeholder="Your full name" />
+    
+    <label for="email">Email Address</label>
+    <input id="email" name="email" type="email" required aria-required="true" placeholder="you@example.com" />
+    
+    <label for="phone">Phone Number</label>
+    <input id="phone" name="phone" type="tel" required aria-required="true" placeholder="e.g. +91 9876543210" pattern="[+0-9\s\-]{7,15}" />
+    
+    <label for="guests">Number of Guests</label>
+    <select id="guests" name="guests" required aria-required="true">
+      <option value="" disabled selected>Select guests</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5+">5+</option>
+    </select>
+    
+    <label for="date">Date</label>
+    <input id="date" name="date" type="date" required aria-required="true" />
+    
+    <label for="time">Time</label>
+    <input id="time" name="time" type="time" required aria-required="true" />
+    
+    <button type="submit">Book Now</button>
+    <div class="confirmation-message" id="confirmation-message" role="alert" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="location" aria-labelledby="location-title">
+  <h2 id="location-title">Our Location</h2>
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3804.520209684698!2d80.43821831485331!3d16.30665318862045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35f7dbb04c911d%3A0x12e38ae2e1ee8c18!2sGuntur%2C%20Andhra%20Pradesh%20522001!5e0!3m2!1sen!2sin!4v1689999999999!5m2!1sen!2sin" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade" 
+    title="Google Map Location"
+    aria-label="Map showing location of Guntur SeaFood Delight in Guntur, Andhra Pradesh"
+  ></iframe>
+</section>
+
+<section id="blog" aria-labelledby="blog-title">
+  <h2 id="blog-title">Blog</h2>
+  <p>Stay tuned for updates and delicious recipes coming soon!</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Guntur SeaFood Delight. All rights reserved.</p>
+  <div class="social-icons" role="list">
+    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" role="listitem" >&#x1F426; Facebook</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" role="listitem">&#x1F4F7; Instagram</a>
+    <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter" role="listitem">&#x1F426; Twitter</a>
+  </div>
+</footer>
+
+<script>
+  const menuData = [
+    {
+      id: 1,
+      name: "Grilled Prawns",
+      category: "seafood",
+      price: "$15",
+      description: "Freshly grilled prawns with lemon butter sauce.",
+      image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 2,
+      name: "Seafood Platter",
+      category: "seafood",
+      price: "$30",
+      description: "A variety of seafood served with sides.",
+      image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 3,
+      name: "Tropical Fruit Punch",
+      category: "drinks",
+      price: "$6",
+      description: "Refreshing tropical fruit cocktail.",
+      image: "https://images.unsplash.com/photo-1542444459-db6a3a0f1c27?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 4,
+      name: "Mango Cheesecake",
+      category: "desserts",
+      price: "$7",
+      description: "Creamy mango flavored cheesecake.",
+      image: "https://images.unsplash.com/photo-1505253210340-c3e2a0e56847?auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  const menuContainer = document.getElementById('menu-items');
+  const filterButtons = document.querySelectorAll('.menu-filters button');
+
+  function displayMenuItems(items) {
+    menuContainer.innerHTML = items.map(item => `
+      <article class="menu-item" role="listitem">
+        <img src="${item.image}" alt="${item.name} image" />
+        <div class="menu-item-content">
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+          <p class="price">${item.price}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
+      const filter = button.getAttribute('data-filter');
+      if(filter === 'all') {
+        displayMenuItems(menuData);
+      } else {
+        displayMenuItems(menuData.filter(item => item.category === filter));
+      }
+    });
+  });
+
+  // Initialize menu display
+  displayMenuItems(menuData);
+
+  // Gallery images
+  const galleryImages = [
+    "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1543352634-c9c2d0b924c9?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80"
+  ];
+
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryGrid.innerHTML = galleryImages.map(src => `<img src="${src}" alt="Restaurant ambiance image" />`).join('');
+
+  // Reservation form min date = today
+  const dateInput = document.getElementById('date');
+  const todayISO = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', todayISO);
+
+  // Reservation form submit
+  const form = document.getElementById('reservation-form');
+  const confirmationMessage = document.getElementById('confirmation-message');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if(!form.checkValidity()) {
+      confirmationMessage.textContent = "Please fill out all required fields correctly.";
+      confirmationMessage.style.color = "red";
+      return;
+    }
+    confirmationMessage.style.color = "green";
+    confirmationMessage.textContent = `Thank you, ${form.name.value}! Your reservation for ${form.guests.value} guest(s) on ${form.date.value} at ${form.time.value} has been received.`;
+    form.reset();
+    dateInput.setAttribute('min', todayISO);
+  });
+</script>
+
+</body>
+</html>
